@@ -1,0 +1,14 @@
+# 群通知与信源异常告警配置（支持企微 / 飞书 / 钉钉 Webhook）
+enabled: false
+
+channel: "wecom"  # 可选: wecom | feishu | dingtalk
+webhook_url: ""   # 建议通过 .env 中的 NOTIFY_WEBHOOK_URL 注入，此处留空
+
+rules:
+  # 正式批复即时推送
+  instant_push_stages:
+    - "FORMAL_APPROVAL"
+  # 每日早报汇总时间（24小时制）
+  daily_digest_time: "09:30"
+  # 单站点连续失败达到阈值时发送运维告警
+  alert_on_consecutive_fails: 3

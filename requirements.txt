@@ -1,0 +1,41 @@
+# ================== 核心配置与大模型 API ==================
+openai>=1.60.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.1
+pyyaml>=6.0.2
+loguru>=0.7.3
+
+# ================== Phase 1: 采集、解析与存储 ==================
+sqlalchemy>=2.0.0
+httpx>=0.28.0
+beautifulsoup4>=4.12.3
+lxml>=5.3.0
+trafilatura>=2.0.0
+pymupdf>=1.25.0
+pdfplumber>=0.11.0
+python-docx>=1.1.2
+
+# 扫描件红头 PDF / 图片 OCR（纯 CPU 运行，Python 3.13+ 使用新版 rapidocr + onnxruntime）
+rapidocr>=3.0.0
+onnxruntime>=1.20.0
+pillow>=11.0.0
+
+# ================== Phase 2 & 3: 校验、去重与评测 ==================
+rapidfuzz>=3.10.0
+pandas>=2.2.3
+openpyxl>=3.1.5
+scikit-learn>=1.6.0
+
+# ================== Phase 4: 审核台与定时调度 ==================
+streamlit>=1.41.0
+apscheduler>=3.10.4
+
+# ================== 开发与测试 ==================
+pytest>=8.3.0
+
+# ================== 可选按需安装 ==================
+# 需要渲染 JS 动态政务页面时取消注释并执行 `playwright install chromium`：
+# playwright>=1.49.0
+# 需要红头公章去红滤波预处理时取消注释：
+# opencv-python-headless>=4.10.0

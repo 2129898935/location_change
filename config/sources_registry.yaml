@@ -1,0 +1,739 @@
+schema_version: '1.0'
+sources:
+- source_id: L1_CN_MCA_NOTICE
+  name: 中华人民共和国民政部-通知公告
+  level: L1
+  province: 全国
+  trust_level: AUTHORITATIVE_NATIONAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://www.mca.gov.cn/n152/n165/index.html
+  list_selector: a[href*='/c']
+  rate_limit_sec:
+  - 3
+  - 6
+  verify_ssl: false
+  fallback_source_id: L1_CN_MCA_DMFW
+  probe_note: '实测 HTTP 200（需 verify_ssl: false），首批 MVP 开启'
+  enabled: true
+- source_id: L1_CN_MCA_DMFW
+  name: 中国·国家地名信息库（民政部）
+  level: L1
+  province: 全国
+  trust_level: AUTHORITATIVE_NATIONAL
+  pipeline_track: L1_CODE_DIFF
+  fetch_mode: httpx
+  list_url: https://dmfw.mca.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 5
+  - 10
+  verify_ssl: false
+  probe_note: '实测 HTTP 200（需 verify_ssl: false），轨道 B 国家地名/区划基准源'
+  enabled: false
+- source_id: L1_CN_MCA_XZQH
+  name: 民政部全国行政区划信息查询平台
+  level: L1
+  province: 全国
+  trust_level: AUTHORITATIVE_NATIONAL
+  pipeline_track: L1_CODE_DIFF
+  fetch_mode: httpx
+  list_url: http://xzqh.mca.gov.cn/map
+  list_selector: ''
+  rate_limit_sec:
+  - 5
+  - 10
+  verify_ssl: false
+  fallback_source_id: L1_CN_MCA_DMFW
+  probe_note: 探测时偶发 502，作为 L1 周度代码对账备用源
+  enabled: false
+- source_id: L2_GD_MZT_QHDM
+  name: 广东省民政厅-区划地名专栏
+  level: L2
+  province: 广东省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://smzt.gd.gov.cn/mzyw/qhdm/ywglr/index.html
+  list_selector: a[href*='content/post_']
+  rate_limit_sec:
+  - 3.0
+  - 8.0
+  verify_ssl: true
+  probe_note: 列表由前端模板动态渲染，切 playwright 全量测试
+  enabled: false
+- source_id: L2_GD_MZT_TZGG
+  name: 广东省民政厅-通知公告
+  level: L2
+  province: 广东省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://smzt.gd.gov.cn/zwgk/tzgg/index.html
+  list_selector: a[href*='content/post_']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  fallback_source_id: L2_GD_GOV_GONGBAO
+  probe_note: 实测 HTTP 200 纯静态列表，首批 MVP 开启
+  enabled: true
+- source_id: L2_GD_GOV_GONGBAO
+  name: 广东省人民政府-省政府公报
+  level: L2
+  province: 广东省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.gd.gov.cn/zwgk/gongbao/index.html
+  list_selector: a[href*='content/post_']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  fallback_source_id: L2_GD_MZT_TZGG
+  probe_note: 公报列表由前端 JS 动态加载，切 playwright 全量测试
+  enabled: true
+- source_id: L2_YN_MZT_XZQH
+  name: 云南省民政厅-行政区划专栏
+  level: L2
+  province: 云南省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://ynmz.yn.gov.cn/bmfw/xzqh/
+  list_selector: a[href*='.html'], a[href*='.jhtml']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  fallback_source_id: L2_YN_MZT_GSGG
+  probe_note: 列表由前端 JS 动态加载，切 playwright 全量测试
+  enabled: false
+- source_id: L2_FJ_MZT_TZGG
+  name: 福建省民政厅-通知公告
+  level: L2
+  province: 福建省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://mzt.fujian.gov.cn/gk/tzgg/
+  list_selector: a[href*='t20']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 实测 HTTP 200，首批 MVP 开启
+  enabled: true
+- source_id: L2_QH_MZT_TZGG
+  name: 青海省民政厅-通知公告
+  level: L2
+  province: 青海省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://mzt.qinghai.gov.cn/html/list-562.html
+  list_selector: a[href*='show-']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 实测 HTTP 200，首页已见行政区划代码公告，首批 MVP 开启
+  enabled: true
+- source_id: L2_BJ_MZJ_TZGG
+  name: 北京市民政局-通知公告
+  level: L2
+  province: 北京市
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.beijing.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 切北京市人民政府门户网兜底冲刺 31/31
+  enabled: false
+- source_id: L2_SH_MZJ_HOME
+  name: 上海市民政局
+  level: L2
+  province: 上海市
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzj.sh.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 首页 HTTP 200，列表多为前端动态渲染，建议 playwright 定位政务公开栏
+  enabled: true
+- source_id: L2_JS_GOV_GONGBAO
+  name: 江苏省人民政府-省政府公报
+  level: L2
+  province: 江苏省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://www.jiangsu.gov.cn/col/col81677/index.html
+  list_selector: a[href*='/art/']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: false
+  fallback_source_id: L2_JS_MZT_HOME
+  probe_note: '实测 HTTP 200（需 verify_ssl: false），待全量测试开启'
+  enabled: true
+- source_id: L2_SD_MZT_HOME
+  name: 山东省民政厅
+  level: L2
+  province: 山东省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: http://mzt.shandong.gov.cn/
+  list_selector: a[href*='/art/']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: false
+  fallback_source_id: L2_SD_GOV_HOME
+  probe_note: 实测 HTTP 200（重定向至 http），待补精确通知公告子栏目
+  enabled: true
+- source_id: L2_SX_MZT_TZGG
+  name: 山西省民政厅-通知公告
+  level: L2
+  province: 山西省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://mzt.shanxi.gov.cn/tzgg/
+  list_selector: a[href*='.html']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 实测 HTTP 200 静态列表，首批 MVP 开启
+  enabled: true
+- source_id: L2_LN_MZT_GGGS
+  name: 辽宁省民政厅-公告公示
+  level: L2
+  province: 辽宁省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://mzt.ln.gov.cn/mzt/zfxxgk/fdzdgknr/lzyj/mztgfxwj/gggs/
+  list_selector: a[href*='index.shtml']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 实测 HTTP 200，待全量测试开启
+  enabled: true
+- source_id: L2_JL_MZT_TZGG
+  name: 吉林省民政厅-通知公告
+  level: L2
+  province: 吉林省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://mzt.jl.gov.cn/xxgk_2643/tzgg/
+  list_selector: a[href*='t20']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 实测 HTTP 200 静态列表，首批 MVP 开启
+  enabled: true
+- source_id: L2_GZ_MZT_TZGG
+  name: 贵州省民政厅-通知公告
+  level: L2
+  province: 贵州省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://mzt.guizhou.gov.cn/xwzx/tzgg/
+  list_selector: a[href*='t20']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 实测 HTTP 200，待全量测试开启
+  enabled: true
+- source_id: L2_YN_MZT_GSGG
+  name: 云南省民政厅-公示公告
+  level: L2
+  province: 云南省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://ynmz.yn.gov.cn/xwdt/gsgg/
+  list_selector: a[href*='.html']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  fallback_source_id: L2_YN_MZT_XZQH
+  probe_note: 实测 HTTP 200，作为云南行政区划栏互补源
+  enabled: true
+- source_id: L2_XZ_MZT_TZGG
+  name: 西藏自治区民政厅-通知公告
+  level: L2
+  province: 西藏自治区
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.xizang.gov.cn/zxzx/tzgg/
+  list_selector: a[href*='t20']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: httpx 偶发 SSL EOF，改切 playwright
+  enabled: true
+- source_id: L2_XJ_MZT_TZGG
+  name: 新疆维吾尔自治区民政厅-通知公告
+  level: L2
+  province: 新疆维吾尔自治区
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: httpx
+  list_url: https://mzt.xinjiang.gov.cn/xjmzt/c112990/list.shtml
+  list_selector: a[href*='.shtml']
+  rate_limit_sec:
+  - 3
+  - 8
+  verify_ssl: true
+  probe_note: 实测 HTTP 200，待全量测试开启
+  enabled: true
+- source_id: L2_ZJ_MZT_HOME
+  name: 浙江省民政厅
+  level: L2
+  admin_level: 1
+  province: 浙江省
+  city: null
+  county: null
+  town: null
+  search_adapter: l1_zj_province
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.zj.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4.0
+  - 8.0
+  verify_ssl: true
+  probe_note: urllib TLS 握手超时，切 playwright 全量测试（重点高活跃省份）
+  enabled: true
+- source_id: L2_ZJ_GOV_HOME
+  name: 浙江省人民政府-公报/批复
+  level: L2
+  admin_level: 1
+  province: 浙江省
+  city: null
+  county: null
+  town: null
+  search_adapter: l1_zj_province
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.zj.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4.0
+  - 8.0
+  verify_ssl: true
+  probe_note: urllib TLS 握手超时，切 playwright 全量测试
+  enabled: true
+- source_id: L2_JS_MZT_HOME
+  name: 江苏省民政厅
+  level: L2
+  province: 江苏省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.jiangsu.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  fallback_source_id: L2_JS_GOV_GONGBAO
+  probe_note: 修正精确域名 mzt.jiangsu.gov.cn，与 L2_JS_GOV_GONGBAO 互为镜像
+  enabled: true
+- source_id: L2_SD_GOV_HOME
+  name: 山东省人民政府
+  level: L2
+  province: 山东省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.shandong.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  fallback_source_id: L2_SD_MZT_HOME
+  probe_note: 老旧 TLS 套件握手失败，切 playwright
+  enabled: false
+- source_id: L2_TJ_MZJ_HOME
+  name: 天津市民政局
+  level: L2
+  province: 天津市
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mz.tj.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  probe_note: httpx 返回 403，需 playwright 浏览器上下文
+  enabled: true
+- source_id: L2_HE_MZT_HOME
+  name: 河北省民政厅
+  level: L2
+  province: 河北省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.hebei.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  probe_note: 省民政厅连接重置，切换河北省人民政府门户网兜底
+  enabled: true
+- source_id: L2_NM_MZT_HOME
+  name: 内蒙古自治区民政厅
+  level: L2
+  province: 内蒙古自治区
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.nmg.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  probe_note: httpx 返回 403，切 playwright
+  enabled: true
+- source_id: L2_HL_MZT_HOME
+  name: 黑龙江省民政厅
+  level: L2
+  province: 黑龙江省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.hlj.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  probe_note: 响应较慢（8s 超时），全量测试适当放宽 timeout
+  enabled: true
+- source_id: L2_AH_MZT_HOME
+  name: 安徽省民政厅
+  level: L2
+  province: 安徽省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mz.ah.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  probe_note: httpx 返回 403，切 playwright
+  enabled: true
+- source_id: L2_JX_MZT_HOME
+  name: 江西省民政厅
+  level: L2
+  province: 江西省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.jiangxi.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  probe_note: TLS EOF，切 playwright
+  enabled: true
+- source_id: L2_HA_MZT_HOME
+  name: 河南省民政厅
+  level: L2
+  province: 河南省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.henan.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  probe_note: httpx 返回 403，切 playwright
+  enabled: true
+- source_id: L2_HB_MZT_QHC
+  name: 湖北省民政厅-区划地名处
+  level: L2
+  province: 湖北省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.hubei.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  probe_note: 切湖北省人民政府门户网兜底冲刺 31/31
+  enabled: false
+- source_id: L2_HN_MZT_HOME
+  name: 湖南省民政厅
+  level: L2
+  province: 湖南省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.hunan.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  probe_note: TLS 握手超时，切 playwright
+  enabled: true
+- source_id: L2_GX_MZT_HOME
+  name: 广西壮族自治区民政厅
+  level: L2
+  province: 广西壮族自治区
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: http://mzt.gxzf.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  probe_note: https 报 ERR_SSL_UNRECOGNIZED_NAME_ALERT，改走 http
+  enabled: true
+- source_id: L2_HI_MZT_HOME
+  name: 海南省民政厅
+  level: L2
+  province: 海南省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mz.hainan.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  probe_note: TLS EOF，切 playwright
+  enabled: true
+- source_id: L2_CQ_MZJ_HOME
+  name: 重庆市民政局
+  level: L2
+  province: 重庆市
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzj.cq.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  probe_note: TLS EOF，切 playwright
+  enabled: true
+- source_id: L2_SC_MZT_HOME
+  name: 四川省民政厅
+  level: L2
+  province: 四川省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.sc.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  fallback_source_id: L2_SC_GOV_HOME
+  probe_note: TLS EOF，切 playwright（重点高活跃省份）
+  enabled: true
+- source_id: L2_SC_GOV_HOME
+  name: 四川省人民政府
+  level: L2
+  province: 四川省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.sc.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  fallback_source_id: L2_SC_MZT_HOME
+  probe_note: TLS EOF，切 playwright
+  enabled: true
+- source_id: L2_SN_MZT_HOME
+  name: 陕西省民政厅
+  level: L2
+  province: 陕西省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzt.shaanxi.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  probe_note: TLS EOF，切 playwright
+  enabled: true
+- source_id: L2_GS_MZT_HOME
+  name: 甘肃省民政厅
+  level: L2
+  province: 甘肃省
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.gansu.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: true
+  probe_note: 切甘肃省人民政府门户网兜底冲刺 31/31
+  enabled: false
+- source_id: L2_NX_MZT_HOME
+  name: 宁夏回族自治区民政厅
+  level: L2
+  province: 宁夏回族自治区
+  trust_level: AUTHORITATIVE_PROVINCIAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.nx.gov.cn/
+  list_selector: ''
+  rate_limit_sec:
+  - 4
+  - 8
+  verify_ssl: false
+  probe_note: 省民政厅连接重置，切换宁夏回族自治区人民政府门户网兜底
+  enabled: true
+- source_id: L2_HZ_GOV_HOME
+  name: 杭州市人民政府-政务公开/公报
+  level: L2
+  admin_level: 2
+  province: 浙江省
+  city: 杭州市
+  county: null
+  town: null
+  search_adapter: l2_hz_city
+  trust_level: AUTHORITATIVE_MUNICIPAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.hangzhou.gov.cn/
+  list_selector: a
+  rate_limit_sec:
+  - 2.0
+  - 4.0
+  verify_ssl: false
+  probe_note: 杭州市二级枢纽站（需 Playwright 渲染）
+  enabled: true
+- source_id: L2_HZ_MZJ_HOME
+  name: 杭州市民政局-区划地名/公告
+  level: L2
+  admin_level: 2
+  province: 浙江省
+  city: 杭州市
+  county: null
+  town: null
+  search_adapter: l2_hz_city
+  trust_level: AUTHORITATIVE_MUNICIPAL
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://mzj.hangzhou.gov.cn/
+  list_selector: a
+  rate_limit_sec:
+  - 2.0
+  - 4.0
+  verify_ssl: false
+  probe_note: 杭州市民政局二级枢纽站（需 Playwright 渲染）
+  enabled: true
+- source_id: L3_HZ_YUHANG_GOV
+  name: 杭州市余杭区人民政府-政务公开
+  level: L2
+  admin_level: 3
+  province: 浙江省
+  city: 杭州市
+  county: 余杭区
+  town: null
+  search_adapter: l3_hz_county
+  trust_level: AUTHORITATIVE_COUNTY
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.yuhang.gov.cn/
+  list_selector: a
+  rate_limit_sec:
+  - 2.0
+  - 4.0
+  verify_ssl: false
+  probe_note: 余杭区三级高频试点站（含乡镇/街道政务公开入口）
+  enabled: true
+- source_id: L3_HZ_XIAOSHAN_GOV
+  name: 杭州市萧山区人民政府-政务公开
+  level: L2
+  admin_level: 3
+  province: 浙江省
+  city: 杭州市
+  county: 萧山区
+  town: null
+  search_adapter: l3_hz_county
+  trust_level: AUTHORITATIVE_COUNTY
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.xiaoshan.gov.cn/
+  list_selector: a
+  rate_limit_sec:
+  - 2.0
+  - 4.0
+  verify_ssl: false
+  probe_note: 萧山区三级高频试点站（含乡镇/街道政务公开入口）
+  enabled: true
+- source_id: L3_HZ_LINPING_GOV
+  name: 杭州市临平区人民政府-政务公开
+  level: L2
+  admin_level: 3
+  province: 浙江省
+  city: 杭州市
+  county: 临平区
+  town: null
+  search_adapter: l3_hz_county
+  trust_level: AUTHORITATIVE_COUNTY
+  pipeline_track: UNSTRUCTURED_NOTICE
+  fetch_mode: playwright
+  list_url: https://www.linping.gov.cn/
+  list_selector: a
+  rate_limit_sec:
+  - 2.0
+  - 4.0
+  verify_ssl: false
+  probe_note: 临平区三级高频试点站（含乡镇/街道政务公开入口）
+  enabled: true

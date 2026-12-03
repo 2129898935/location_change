@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments & IDE
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Runtime data & artifacts (keep directory placeholders)
+db/*.db
+db/*.db-journal
+db/*.db-wal
+db/*.db-shm
+db/*.sqlite*
+logs/*
+!logs/.gitkeep
+data/snapshots/*
+!data/snapshots/.gitkeep
+data/exports/*
+!data/exports/.gitkeep

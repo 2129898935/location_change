@@ -1,0 +1,14 @@
+[project]
+name = "location-change-monitor"
+version = "0.1.0"
+description = "行政区划变更监控与生产变更单闭环系统"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
